@@ -66,6 +66,27 @@ exports.login = async (req, res) => {
         if (!isMatch) {
             return res.status(400).json("your email or password are invalid")
         }
+
+        const token = jwt.sign(
+            {
+                id: user._id,
+                role: user.role
+            },
+            process.env.JWT_TOKEN,
+            {
+                expiresIn: "1d"
+            }
+        )
+        res.cookie("token", token, {
+            httpOnly: true,
+            maxAge: 24 * 60 * 60 * 1000,
+        })
+
+
+        return res.status(200).json({
+            message: "Login Successfully",
+            user
+        })
     }
     catch(error){
 
