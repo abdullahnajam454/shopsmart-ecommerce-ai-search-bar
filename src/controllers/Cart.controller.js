@@ -40,6 +40,14 @@ exports.addToCart = async (req, res) => {
         if (existingProduct) {
             existingProduct.quantity += quantity || 1
         }
+
+        else {
+            cart.products.push({
+                product: productId,
+                quantity: quantity || 1,
+                price: product.price
+            })
+        }
     }
     catch(error) {
 
