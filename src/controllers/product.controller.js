@@ -19,6 +19,19 @@ exports.createProduct = async (req, res) => {
 }
 
 exports.getProducts = async (req, res) => {
-    try {}
-    catch(error){}
+    try {
+        const products = await productModel.find();
+
+        return res.status(200).json({
+            success: true,
+            count: products.length,
+            products
+        });
+    }
+    catch(error){
+
+        return res.status(500).json({
+            message: error.message
+        });
+    }
 }
