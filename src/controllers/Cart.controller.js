@@ -72,3 +72,8 @@ exports.addToCart = async (req, res) => {
         });
     }
 }
+
+exports.getCart = async (req, res) => {
+    try {}
+    catch(error){}
+}
