@@ -21,6 +21,26 @@ exports.register = async (req, res) => {
             password: hashedpassword
         })
 
+        //token Generated
+        const token = jwt.sign(
+            {
+                id: user._id,
+                role: user.role
+            },
+            process.env.JWT_TOKEN,
+            {
+                expiresIn: "1d"
+            }
+        )
+        res.cookie("token", token, {
+            httpOnly: true,
+            maxAge: 24 * 60 * 60 * 1000
+        })
+
+        return res.status(201).json({
+            message: "Account created",
+            user
+        })
     }
     catch(error){
 
