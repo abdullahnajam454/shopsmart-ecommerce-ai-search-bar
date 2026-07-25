@@ -113,7 +113,6 @@ exports.logout = (req, res) => {
         })
     }
     catch(error){
-        catch (error) {
         return res.status(500).json({
             message: "Something went wrong",
             error: error.meessage
