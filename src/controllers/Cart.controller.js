@@ -48,6 +48,13 @@ exports.addToCart = async (req, res) => {
                 price: product.price
             })
         }
+
+        cart.total = 0
+
+        cart.products.forEach((item) => {
+            cart.total += item.price * item.quantity
+
+        });
     }
     catch(error) {
 
