@@ -85,6 +85,15 @@ exports.getCart = async (req, res) => {
                 message: "Cart is empty"
             });
         }
+        return res.status(200).json({
+            success: true,
+            cart
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
     }
-    catch(error){}
-}
+};
