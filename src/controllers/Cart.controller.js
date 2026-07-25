@@ -96,4 +96,9 @@ exports.getCart = async (req, res) => {
             message: error.message
         });
     }
-};
+}
+
+exports.deleteCartItem = async (req, res) => {
+    try {}
+    catch(error){}
+}
