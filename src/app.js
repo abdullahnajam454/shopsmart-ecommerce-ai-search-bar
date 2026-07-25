@@ -12,4 +12,4 @@ app.use("/api/auth", authRouter)
 app.use("/api/products", productRouter)
 app.use("/api/cart", cartRoutes)
 
-module.exports = app
+module.exports = app;
