@@ -55,6 +55,14 @@ exports.addToCart = async (req, res) => {
             cart.total += item.price * item.quantity
 
         });
+
+        await cart.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Product added to cart",
+            cart
+        });
     }
     catch(error) {
 
