@@ -3,6 +3,6 @@ const router = express.Router()
 const authController = require("../controllers/Auth.controller")
 const {isLoggedIn} = require("../middlewares/isLoggedIn")
 
-
+router.post("/register", authController.register)
 
 module.exports = router
