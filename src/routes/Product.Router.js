@@ -12,4 +12,6 @@ router.get("/:id", productController.getProductById);
 
 router.put("/:id", isLoggedIn, isAdmin, productController.updateProduct);
 
+router.delete("/:id", isLoggedIn, isAdmin, productController.deleteProduct);
+
 module.exports = router
