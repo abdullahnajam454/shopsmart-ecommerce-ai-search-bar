@@ -112,6 +112,17 @@ exports.deleteCartItem = async (req, res) => {
                 message: "Cart not found"
             });
         }
+
+        const existingProduct = cart.products.find(
+            (item) => item.product.toString() === productId.toString()
+        );
+
+        if (!existingProduct) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found in cart"
+            });
+        }
     }
     catch(error){}
 }
