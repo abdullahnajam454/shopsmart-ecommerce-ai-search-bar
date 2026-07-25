@@ -180,6 +180,30 @@ exports.updateCart = async (req, res) => {
                 message: "Product not found in cart"
             });
         }
+    
+        xistingProduct.quantity = quantity;
+
+        // Recalculate Total
+        cart.total = 0;
+
+        cart.products.forEach((item) => {
+            cart.total += item.price * item.quantity;
+        });
+
+        await cart.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Cart updated successfully",
+            cart
+        });
+
+    } catch (error) {
+
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+
     }
-    catch(error){}
-}
+};
