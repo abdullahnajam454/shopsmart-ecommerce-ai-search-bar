@@ -53,8 +53,14 @@ exports.register = async (req, res) => {
 exports.login = async (req, res) => {
 
     const { email, password } = req.body
-    try {}
+    try {
+        //check if user exist
+        const user = await userModel.findOne({ email }).select("+password")
+        if (!user) {
+            return res.status(404).json("your email or password are invalid")
+        }
+    }
     catch(error){
-        
+
     }
 }
