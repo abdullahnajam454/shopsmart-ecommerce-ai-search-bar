@@ -209,6 +209,28 @@ exports.updateCart = async (req, res) => {
 };
 
 exports.clearCart = async (req, res) => {
-    try {}
+    try {
+        const cart = await cartModel.findOne({
+            user: req.user._id
+        });
+
+        if (!cart) {
+            return res.status(404).json({
+                success: false,
+                message: "Cart not found"
+            });
+        }
+
+        cart.products = [];
+        cart.total = 0;
+
+        await cart.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Cart cleared successfully",
+            cart
+        });
+    }
     catch(error){}
 }
