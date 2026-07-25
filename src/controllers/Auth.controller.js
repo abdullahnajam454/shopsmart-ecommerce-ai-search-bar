@@ -43,6 +43,9 @@ exports.register = async (req, res) => {
         })
     }
     catch(error){
-
+        return res.status(500).json({
+            message: "something went wrong",
+            error: error.message
+        })
     }
 }
