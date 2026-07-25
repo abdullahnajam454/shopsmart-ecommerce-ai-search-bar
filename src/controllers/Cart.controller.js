@@ -123,6 +123,11 @@ exports.deleteCartItem = async (req, res) => {
                 message: "Product not found in cart"
             });
         }
+
+        // Remove Product
+        cart.products = cart.products.filter(
+            (item) => item.product.toString() !== productId.toString()
+        );
     }
     catch(error){}
 }
