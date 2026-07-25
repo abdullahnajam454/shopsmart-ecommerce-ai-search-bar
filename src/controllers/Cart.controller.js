@@ -74,6 +74,10 @@ exports.addToCart = async (req, res) => {
 }
 
 exports.getCart = async (req, res) => {
-    try {}
+    try {
+        const cart = await cartModel
+            .findOne({ user: req.user._id })
+            .populate("products.product");
+    }
     catch(error){}
 }
