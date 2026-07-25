@@ -3,7 +3,14 @@ const productModel = require("../models/Product.Model")
 
 exports.addToCart = async (req, res) => {
     try {
+        const { productId, quantity } = req.body
+        const userId = req.user._id
 
+        const product = await productModel.findById(productId)
+
+        if (!product) {
+            return res.status(404).json({ message: "product not found" })
+        }
     }
     catch(error) {
 
