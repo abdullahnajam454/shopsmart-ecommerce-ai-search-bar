@@ -155,7 +155,7 @@ exports.deleteCartItem = async (req, res) => {
 
 exports.updateCart = async (req, res) => {
     try {
-        
+
         const { quantity } = req.body;
         const { productId } = req.params;
 
@@ -167,6 +167,17 @@ exports.updateCart = async (req, res) => {
             return res.status(404).json({
                 success: false,
                 message: "Cart not found"
+            });
+        }
+
+        const existingProduct = cart.products.find(
+            (item) => item.product.toString() === productId.toString()
+        );
+
+        if (!existingProduct) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found in cart"
             });
         }
     }
