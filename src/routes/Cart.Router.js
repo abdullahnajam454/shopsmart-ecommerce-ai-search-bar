@@ -13,4 +13,7 @@ router.get("/", isLoggedIn, cartController.getCart);
 // Update Quantity
 router.put("/:productId", isLoggedIn, cartController.updateCart);
 
+// Delete Product
+router.delete("/:productId", isLoggedIn, cartController.deleteCartItem);
+
 module.exports = router;
