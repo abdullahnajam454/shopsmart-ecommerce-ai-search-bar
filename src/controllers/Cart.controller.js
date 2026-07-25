@@ -127,7 +127,22 @@ exports.deleteCartItem = async (req, res) => {
         // Remove Product
         cart.products = cart.products.filter(
             (item) => item.product.toString() !== productId.toString()
-        );
+        )
+
+        // Recalculate Total
+        cart.total = 0;
+
+        cart.products.forEach((item) => {
+            cart.total += item.price * item.quantity;
+        });
+
+        await cart.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Product removed successfully",
+            cart
+        });
     }
     catch(error){}
 }
