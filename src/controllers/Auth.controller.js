@@ -105,7 +105,12 @@ exports.profile = (req, res) => {
 
 exports.logout = (req, res) => {
     try {
-        
+         res.clearCookie("token", {
+            httpOnly: true
+        })
+        return res.status(200).json({
+            message: "Logout successfully"
+        })
     }
     catch(error){
 
