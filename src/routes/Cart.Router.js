@@ -10,4 +10,7 @@ router.post("/", isLoggedIn, cartController.addToCart);
 // Get Cart
 router.get("/", isLoggedIn, cartController.getCart);
 
+// Update Quantity
+router.put("/:productId", isLoggedIn, cartController.updateCart);
+
 module.exports = router;
