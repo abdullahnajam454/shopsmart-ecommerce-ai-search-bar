@@ -59,6 +59,13 @@ exports.login = async (req, res) => {
         if (!user) {
             return res.status(404).json("your email or password are invalid")
         }
+
+        // compare password
+        const isMatch = await bcrypt.compare(password, user.password)
+
+        if (!isMatch) {
+            return res.status(400).json("your email or password are invalid")
+        }
     }
     catch(error){
 
