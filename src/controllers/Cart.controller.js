@@ -152,3 +152,8 @@ exports.deleteCartItem = async (req, res) => {
         });
     }
 }
+
+exports.updateCart = async (req, res) => {
+    try {}
+    catch(error){}
+}
