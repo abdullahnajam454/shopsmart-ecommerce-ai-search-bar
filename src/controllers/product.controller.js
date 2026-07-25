@@ -17,3 +17,8 @@ exports.createProduct = async (req, res) => {
         })
     }
 }
+
+exports.getProducts = async (req, res) => {
+    try {}
+    catch(error){}
+}
