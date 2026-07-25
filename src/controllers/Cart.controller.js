@@ -11,6 +11,9 @@ exports.addToCart = async (req, res) => {
         if (!product) {
             return res.status(404).json({ message: "product not found" })
         }
+
+        let cart = await cartModel.findOne({user: userId})
+        
     }
     catch(error) {
 
