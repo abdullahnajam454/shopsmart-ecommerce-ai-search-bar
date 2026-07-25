@@ -6,5 +6,6 @@ const productController = require("../controllers/product.controller")
 
 router.post("/", isLoggedIn, isAdmin, productController.createProduct);
 
+router.get("/", productController.getProducts);
 
 module.exports = router
