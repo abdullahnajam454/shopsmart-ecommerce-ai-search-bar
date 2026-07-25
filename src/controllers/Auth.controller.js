@@ -95,3 +95,10 @@ exports.login = async (req, res) => {
         })
     }
 }
+
+exports.profile = (req, res) => {
+    return res.status(200).json({
+        message : "profile fetch successfully",
+        user: req.user
+    })
+}
