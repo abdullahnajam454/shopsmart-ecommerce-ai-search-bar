@@ -12,6 +12,15 @@ exports.register = async (req, res) => {
                 { message: "Email already exists. Please use another email." }
             )
         }
+
+        const hashedpassword = await bcrypt.hash(password, 10)
+
+        const user = await userModel.create({
+            name,
+            email,
+            password: hashedpassword
+        })
+
     }
     catch(error){
 
