@@ -10,4 +10,6 @@ router.get("/", productController.getProducts);
 
 router.get("/:id", productController.getProductById);
 
+router.put("/:id", isLoggedIn, isAdmin, productController.updateProduct);
+
 module.exports = router
