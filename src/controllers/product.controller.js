@@ -83,3 +83,24 @@ exports.updateProduct = async (req, res) => {
         });
     }
 };
+
+exports.deleteProduct = async (req, res) => {
+    try {
+        const deletedProduct = await productModel.findByIdAndDelete(req.params.id);
+
+        if (!deletedProduct) {
+            return res.status(404).json({
+                message: "Product not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Product deleted successfully"
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};
