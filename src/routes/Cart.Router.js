@@ -7,5 +7,7 @@ const { isLoggedIn } = require("../middlewares/isLoggedIn")
 // Add Product
 router.post("/", isLoggedIn, cartController.addToCart);
 
+// Get Cart
+router.get("/", isLoggedIn, cartController.getCart);
 
 module.exports = router;
