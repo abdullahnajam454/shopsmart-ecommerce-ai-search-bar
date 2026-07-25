@@ -207,3 +207,8 @@ exports.updateCart = async (req, res) => {
 
     }
 };
+
+exports.clearCart = async (req, res) => {
+    try {}
+    catch(error){}
+}
