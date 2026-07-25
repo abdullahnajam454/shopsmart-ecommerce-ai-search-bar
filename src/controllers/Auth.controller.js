@@ -102,3 +102,12 @@ exports.profile = (req, res) => {
         user: req.user
     })
 }
+
+exports.logout = (req, res) => {
+    try {
+        
+    }
+    catch(error){
+
+    }
+}
