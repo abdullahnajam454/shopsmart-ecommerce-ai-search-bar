@@ -16,4 +16,7 @@ router.put("/:productId", isLoggedIn, cartController.updateCart);
 // Delete Product
 router.delete("/:productId", isLoggedIn, cartController.deleteCartItem);
 
+// Clear Cart
+router.delete("/clear/all", isLoggedIn, cartController.clearCart);
+
 module.exports = router;
