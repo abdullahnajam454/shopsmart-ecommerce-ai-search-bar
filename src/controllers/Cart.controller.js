@@ -32,6 +32,14 @@ exports.addToCart = async (req, res) => {
                 cart
             })
         }
+
+        const existingProduct = cart.products.find(
+            (item) => item.product.toString() === productId.toString()
+        )
+
+        if (existingProduct) {
+            existingProduct.quantity += quantity || 1
+        }
     }
     catch(error) {
 
