@@ -13,7 +13,25 @@ exports.addToCart = async (req, res) => {
         }
 
         let cart = await cartModel.findOne({user: userId})
-        
+
+        if (!cart) {
+            cart = await cartModel.create({
+                user: userId,
+                products: [
+                    {
+                        product: productId,
+                        quantity: quantity || 1,
+                        price: product.price
+                    }
+                ],
+                total: product.price * (quantity || 1),
+            })
+            return res.status(201).json({
+                success: true,
+                message: "Cart created successfully",
+                cart
+            })
+        }
     }
     catch(error) {
 
