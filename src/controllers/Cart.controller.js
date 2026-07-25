@@ -154,6 +154,21 @@ exports.deleteCartItem = async (req, res) => {
 }
 
 exports.updateCart = async (req, res) => {
-    try {}
+    try {
+        
+        const { quantity } = req.body;
+        const { productId } = req.params;
+
+        const cart = await cartModel.findOne({
+            user: req.user._id
+        });
+
+        if (!cart) {
+            return res.status(404).json({
+                success: false,
+                message: "Cart not found"
+            });
+        }
+    }
     catch(error){}
 }
